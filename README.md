@@ -92,6 +92,17 @@ Structure of the Test Database
 ![DATATYPE_SAMPLE](/doc/DATATYPE_SAMPLE.png)
 
 
+### **SCANNERDEMO**: One table per finding of the SQL Scanner in [SQL Data Lens](https://www.sqldatalens.com)
+
+This namespace is built wrong on purpose. Each `T_*` table shows one problem, such as `T_MISSING_FK_IDX` or `T_STALE_STATS`. The `OK_*` tables show the same thing done right, the scanner has nothing to say about them.
+
+- [01_schema.sql](src/ScannerSample/sql/01_schema.sql) creates and fills the tables. All rows are generated, up to about one million in one table.
+- [02_state.sql](src/ScannerSample/sql/02_state.sql) gathers statistics and then makes some of them wrong.
+- [03_workload.sql](src/ScannerSample/sql/03_workload.sql) runs a few statements, so that the scanner finds query plans.
+- [expected-findings.json](src/ScannerSample/expected-findings.json) lists every finding the scanner has to report. SQL Data Lens tests against this file, so change the tables and the file together.
+
+To try it, connect to the namespace `SCANNERDEMO` and start the SQL Scanner with the profile Deep.
+
 ## Purpose of this Repository
 
 This repository was created to provide developers and database enthusiasts with an easy way to work with InterSystems IRIS and explore various database scenarios. The included demo data and namespaces enable:
