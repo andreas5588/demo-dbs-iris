@@ -1,0 +1,76 @@
+-- The statements of an imaginary application. The scanner reads their plans.
+
+USE DATABASE SCANNERDEMO
+GO
+
+-- counterexamples: every index is used
+SELECT InvoiceNo FROM ScannerDemo.OK_FK_IDX WHERE InvoiceCustomer = 5
+GO
+SELECT Id FROM ScannerDemo.OK_DISTINCT_IDX WHERE City = 5
+GO
+SELECT Id FROM ScannerDemo.OK_DISTINCT_IDX WHERE Street = 5
+GO
+SELECT Id FROM ScannerDemo.OK_BITMAP_FEW_VALUES WHERE Status = 5
+GO
+-- the tables with a finding are searched as well, so that C-WRK-02 stays silent where it is not the topic
+SELECT NoteNo FROM ScannerDemo.T_FK_TYPE_MISMATCH WHERE NoteCustomer = '5'
+GO
+SELECT ItemNo FROM ScannerDemo.T_FK_NULLABLE_PART WHERE ItemYear = 2021 AND ItemOrder = 1
+GO
+SELECT CallNo FROM ScannerDemo.T_FK_DUPLICATE WHERE CallCustomer = 5
+GO
+SELECT Id FROM ScannerDemo.T_REDUNDANT_IDX WHERE City = 5
+GO
+SELECT Id FROM ScannerDemo.T_REDUNDANT_IDX WHERE City = 5 AND Street = 5
+GO
+SELECT Id FROM ScannerDemo.T_WIDE_IDX WHERE C1 = 5
+GO
+SELECT Id FROM ScannerDemo.T_OVERLAPPING_IDX WHERE Region = 5 AND Seller = 5
+GO
+SELECT Id FROM ScannerDemo.T_OVERLAPPING_IDX WHERE Region = 5 AND Product = 5
+GO
+SELECT Id FROM ScannerDemo.T_STANDARD_IDX_FEW_VALUES WHERE Status = 5
+GO
+SELECT Id FROM ScannerDemo.T_BITMAP_MANY_VALUES WHERE SerialNo = 5
+GO
+SELECT Id FROM ScannerDemo.T_DOMINANT_VALUE WHERE Country = 'X1'
+GO
+SELECT Id FROM ScannerDemo.T_STALE_STATS WHERE Ticket = 5
+GO
+SELECT Id FROM ScannerDemo.T_LONG_TEXT_IDX WHERE Path = '/5'
+GO
+SELECT Id FROM ScannerDemo.T_ORPHANED_ROWS WHERE OK_CUSTOMER_ID = 5
+GO
+SELECT COUNT(*) FROM ScannerDemo.T_BITMAP_NO_EXTENT WHERE Status = 5
+GO
+SELECT COUNT(*) FROM ScannerDemo.T_BITMAP_TEXT_ID WHERE Status = 5
+GO
+SELECT ID FROM ScannerDemo.T_IDX_NOT_BUILT WHERE Code = 0
+GO
+SELECT Id FROM ScannerDemo.T_IDX_NOT_SELECTABLE WHERE Code = 5
+GO
+SELECT ID FROM ScannerDemo.T_IDX_COLLATION WHERE Name = 'Name 5'
+GO
+-- C-IDX-04
+SELECT Id FROM ScannerDemo.T_BITSLICE_SEARCHED WHERE Amount = 5
+GO
+-- C-IDX-05 and C-DAT-05
+SELECT SUM(Amount) FROM ScannerDemo.T_COLUMNAR_CANDIDATE
+GO
+SELECT Id FROM ScannerDemo.T_COLUMNAR_CANDIDATE
+WHERE BookedAt BETWEEN '2025-01-02 00:00:00' AND '2025-01-02 00:01:00'
+GO
+-- C-DAT-06
+SELECT Id FROM ScannerDemo.T_RANGE_WITHOUT_ORDER WHERE Price BETWEEN 100 AND 200
+GO
+-- C-WRK-02: IX_USED is used, IX_UNUSED is not
+SELECT Id FROM ScannerDemo.T_UNUSED_IDX WHERE Used = 5
+GO
+-- C-WRK-05
+SELECT Id FROM ScannerDemo.T_FUNCTION_ON_COLUMN WHERE ABS(Code) = 5
+GO
+-- C-WRK-04
+SELECT Id FROM ScannerDemo.T_FROZEN_PLAN WHERE Code = 5
+GO
+FREEZE PLANS BY TABLE ScannerDemo.T_FROZEN_PLAN
+GO

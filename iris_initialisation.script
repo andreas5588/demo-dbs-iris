@@ -90,4 +90,14 @@ ZN "DataType_SAMPLE"
 DO $SYSTEM.OBJ.Load("/opt/demodbsiris/src/DataTypeSample/cls/DataType.Utils.cls", "ck")
 DO ##class(DataType.Utils).DamageMetadataViaGlobalWrites("DataType_SAMPLE","SQLUSER.Employee")
 ;
+; one table per finding of the SQL Scanner in SQL Data Lens
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/01_schema.sql",,0,1)
+ZN "SCANNERDEMO"
+DO $SYSTEM.OBJ.LoadDir("/opt/demodbsiris/src/ScannerSample/cls", "ck")
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/02_state.sql",,0,1)
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/03_workload.sql",,0,1)
+;
 HALT

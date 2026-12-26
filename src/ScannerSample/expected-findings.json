@@ -1,0 +1,136 @@
+{
+  "about": "What the SQL Scanner of SQL Data Lens has to report for this namespace, no more and no less. A test in SQL Data Lens reads this file.",
+  "format": "profile: the cheapest scan profile that reports the finding, each profile also reports the findings of the ones before it (Standard, Deep, Full). object: index, foreign key or column; left out where the scanner names none or where the name differs from one installation to the next.",
+  "namespace": "SCANNERDEMO",
+  "schema": "ScannerDemo",
+  "irisVersion": "2026.1",
+  "tables": {
+    "Numbers": [],
+    "OK_BITMAP_FEW_VALUES": [],
+    "OK_CUSTOMER": [],
+    "OK_DISTINCT_IDX": [],
+    "OK_FK_IDX": [],
+    "OK_ORDER": [],
+    "T_AUTO_STATS_OFF": [
+      {"check": "C-META-04", "profile": "Standard"}
+    ],
+    "T_BITMAP_MANY_VALUES": [
+      {"check": "C-DAT-02", "object": "BM_MANY_VALUES", "profile": "Deep"},
+      {"check": "C-IDX-02", "object": "BM_MANY_VALUES", "profile": "Standard"},
+      {"check": "C-META-08", "object": "BM_MANY_VALUES", "profile": "Standard"}
+    ],
+    "T_BITMAP_NO_EXTENT": [],
+    "T_BITMAP_TEXT_ID": [
+      {"check": "C-META-01", "profile": "Standard"},
+      {"check": "C-META-09", "object": "BMTEXTID", "profile": "Standard"}
+    ],
+    "T_BITSLICE_SEARCHED": [
+      {"check": "C-IDX-04", "object": "BS_SEARCHED", "profile": "Standard"},
+      {"check": "C-WRK-02", "object": "BS_SEARCHED", "profile": "Standard"}
+    ],
+    "T_BOOLEAN_IDX": [
+      {"check": "C-META-01", "profile": "Standard"},
+      {"check": "C-STR-10", "object": "IX_BOOLEAN", "profile": "Standard"},
+      {"check": "C-WRK-02", "object": "IX_BOOLEAN", "profile": "Standard"}
+    ],
+    "T_COLUMNAR_CANDIDATE": [
+      {"check": "C-DAT-05", "object": "BookedAt", "profile": "Deep"},
+      {"check": "C-IDX-05", "object": "Amount", "profile": "Standard"},
+      {"check": "C-IDX-05", "object": "BookedAt", "profile": "Standard"}
+    ],
+    "T_COLUMNAR_ON_BINARY": [
+      {"check": "C-META-10", "object": "CX_ON_BINARY", "profile": "Standard"}
+    ],
+    "T_DOMINANT_VALUE": [
+      {"check": "C-DAT-03", "object": "IX_DOMINANT", "profile": "Deep"},
+      {"check": "C-META-03", "object": "Country", "profile": "Standard"}
+    ],
+    "T_FK_DUPLICATE": [
+      {"check": "C-STR-08", "object": "FK_DUPLICATE_A", "profile": "Standard"}
+    ],
+    "T_FK_MOSTLY_NULL": [
+      {"check": "C-DAT-08", "object": "FK_MOSTLY_NULL", "profile": "Deep"},
+      {"check": "C-META-03", "object": "ReferredBy", "profile": "Standard"},
+      {"check": "C-STR-01", "object": "FK_MOSTLY_NULL", "profile": "Standard"}
+    ],
+    "T_FK_NULLABLE_PART": [
+      {"check": "C-STR-07", "object": "FK_NULLABLE_PART", "profile": "Standard"}
+    ],
+    "T_FK_TYPE_MISMATCH": [
+      {"check": "C-STR-04", "object": "FK_TYPE_MISMATCH", "profile": "Standard"}
+    ],
+    "T_FROZEN_PLAN": [
+      {"check": "C-WRK-04", "profile": "Standard"}
+    ],
+    "T_FUNCTION_ON_COLUMN": [
+      {"check": "C-WRK-05", "object": "IX_FUNCTION", "profile": "Standard"}
+    ],
+    "T_IDX_COLLATION": [
+      {"check": "C-IDX-07", "object": "IXCOLLATION", "profile": "Standard"},
+      {"check": "C-WRK-05", "object": "IXCOLLATION", "profile": "Standard"}
+    ],
+    "T_IDX_NOT_BUILT": [
+      {"check": "C-META-06", "object": "IXNOTBUILT", "profile": "Standard"}
+    ],
+    "T_IDX_NOT_SELECTABLE": [
+      {"check": "C-IDX-06", "object": "IX_NOT_SELECTABLE", "profile": "Standard"},
+      {"check": "C-WRK-02", "object": "IX_NOT_SELECTABLE", "profile": "Standard"}
+    ],
+    "T_LONG_TEXT_IDX": [
+      {"check": "C-DAT-07", "object": "IX_LONG_TEXT", "profile": "Deep"}
+    ],
+    "T_MISSING_FK_IDX": [
+      {"check": "C-STR-01", "object": "FK_MISSING_IDX", "profile": "Standard"}
+    ],
+    "T_NEVER_TUNED": [
+      {"check": "C-META-01", "profile": "Standard"}
+    ],
+    "T_ORPHANED_ROWS": [
+      {"check": "C-DAT-01", "object": "IX_ORPHANED_ROWS", "profile": "Full"},
+      {"check": "C-DAT-09", "profile": "Full"},
+      {"check": "C-IDX-01", "object": "IX_ORPHANED_ROWS", "profile": "Standard"}
+    ],
+    "T_OVERLAPPING_IDX": [
+      {"check": "C-STR-11", "object": "IX_OVERLAPPING_A", "profile": "Standard"}
+    ],
+    "T_RANGE_WITHOUT_ORDER": [
+      {"check": "C-DAT-06", "object": "IX_WITHOUT_ORDER", "profile": "Deep"}
+    ],
+    "T_REDUNDANT_IDX": [
+      {"check": "C-STR-02", "object": "IX_REDUNDANT_SHORT", "profile": "Standard"}
+    ],
+    "T_SMALL_SAMPLE": [
+      {"check": "C-META-03", "object": "Status", "profile": "Standard"}
+    ],
+    "T_STALE_STATS": [
+      {"check": "C-DAT-04", "object": "Ticket", "profile": "Deep"},
+      {"check": "C-IDX-01", "object": "IX_STALE_STATS", "profile": "Standard"}
+    ],
+    "T_STANDARD_IDX_FEW_VALUES": [
+      {"check": "C-DAT-01", "object": "IX_FEW_VALUES", "profile": "Full"},
+      {"check": "C-IDX-01", "object": "IX_FEW_VALUES", "profile": "Standard"}
+    ],
+    "T_STATS_BUT_NO_DATA": [
+      {"check": "C-META-07", "profile": "Standard"}
+    ],
+    "T_UNUSED_IDX": [
+      {"check": "C-WRK-02", "object": "IX_UNUSED", "profile": "Standard"}
+    ],
+    "T_WIDE_IDX": [
+      {"check": "C-STR-05", "object": "IX_WIDE", "profile": "Standard"}
+    ]
+  },
+  "notInThisNamespace": {
+    "C-IDX-03": "IRIS 2026.1 adds the missing index by itself, also for classes (T_BITMAP_NO_EXTENT shows it)",
+    "C-META-02": "needs statistics that are 90 days old",
+    "C-STR-03": "every IRIS table has a row identity, so the scanner never reports it here",
+    "C-STR-06": "not part of the scanner",
+    "C-STR-09": "IRIS refuses a foreign key to columns without a unique index",
+    "C-STR-12": "views are only checked when the option is switched on",
+    "C-WRK-01": "needs run counters, IRIS writes them later in the background",
+    "C-WRK-03": "needs run counters, IRIS writes them later in the background",
+    "C-WRK-06": "needs run counters, IRIS writes them later in the background",
+    "C-WRK-07": "needs run counters, IRIS writes them later in the background",
+    "C-WRK-08": "needs run counters, IRIS writes them later in the background"
+  }
+}
