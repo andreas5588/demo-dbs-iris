@@ -246,7 +246,6 @@ SELECT resultId, inputRecordCount, errorCount, statement FROM %SQL_Diag.Result W
 
 ## Known Limitations
 
-- **AdventureworksDW_SAMPLE**: `LOAD DATA` rejects a part of the products. `DimProduct` contains 134 of the 606 rows in the CSV file, so many rows in the fact tables have no matching product. An inner join with `DimProduct` returns too few rows.
 - **Person_SAMPLE**: The data is generated at random during the build. Every build has different names and values.
 
 ## Troubleshooting
@@ -281,6 +280,6 @@ We welcome contributions to this project! Please submit pull requests or report 
 
 ## License
 
-This project is licensed under the [GNU General Public License v3.0](LICENSE).
+This project is licensed under the [MIT License with the Commons Clause](LICENSE). You may use, change and share it free of charge, also inside a company. You may not sell it, or offer a paid product or service whose value comes substantially from it.
 
-The sample data and classes come from other projects and keep their own licenses. The sources are linked in the description of each namespace.
+The sample data, some classes and the JDBC drivers come from other projects and keep their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
