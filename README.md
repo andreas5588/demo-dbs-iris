@@ -109,6 +109,29 @@ One table, `Shop.Product` with 46 articles, and a supplier price list as a CSV f
 
 Typical tasks to try with it: compare a CSV file with tables in two namespaces, or copy a table from one namespace into another. [src/ShopSample/README.md](src/ShopSample/README.md) lists what a comparison has to find.
 
+### **PARTITION_SAMPLE**: Table partitioning, one table per kind
+
+All tables hold the same kind of generated sales rows from 2023 to 2025. The two large ones have 100,000 rows, the others 20,000. Together the databases take about 35 MB.
+
+| Table in `PartitionDemo` | Partitioning |
+|---|---|
+| `SalesPlain` | none, to compare with |
+| `SalesByRange` | `RANGE (SaleDate) INTERVAL 3 MONTHS`, the partitions of 2023 are moved to the database `PARTITION_ARCHIVE` |
+| `SalesByList` | `LIST (Region)` |
+| `SalesByHash` | `HASH (CustomerNo) IN 4 PARTITIONS` |
+| `SalesByRegionYear` | `LIST (Region), RANGE (SaleDate) INTERVAL 1 YEAR` |
+| `SalesConverted` | created without partitions, then converted to `RANGE (saledate) INTERVAL 1 YEAR` |
+
+- [01_schema.sql](src/PartitionSample/sql/01_schema.sql) creates and fills the tables.
+- [02_manage_partitions.sql](src/PartitionSample/sql/02_manage_partitions.sql) moves the partitions of 2023, converts `SalesConverted` and gathers statistics.
+- [examples.sql](src/PartitionSample/examples.sql) has queries to try: the partition metadata in `INFORMATION_SCHEMA`, partition pruning in the query plan, and dropping a partition.
+
+Good to know:
+
+- Table partitioning needs IRIS 2026.1 or later and is still an experimental feature. See the [InterSystems doc: Partitioned Tables](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=GSQL_partitioned).
+- `MOVE PARTITION` needs the journal setting "Freeze on error". The image turns it on for the whole instance.
+- A column of the partition key is read-only, an `UPDATE` on it fails.
+
 ## Purpose of this Repository
 
 This repository was created to provide developers and database enthusiasts with an easy way to work with InterSystems IRIS and explore various database scenarios. The included demo data and namespaces enable:

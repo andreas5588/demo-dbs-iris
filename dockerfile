@@ -1,4 +1,4 @@
-ARG IMAGE=containers.intersystems.com/intersystems/iris-community:2025.3
+ARG IMAGE=docker.io/intersystems/iris-community:2026.3
 FROM $IMAGE
 
 USER root   
