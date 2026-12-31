@@ -100,4 +100,14 @@ DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/02_sta
 ZN "USER"
 DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/03_workload.sql",,0,1)
 ;
+; table partitioning
+; moving a partition to another database needs "journal freeze on error"
+ZN "%SYS"
+SET journal("FreezeOnError") = 1
+SET sc=##class(Config.Journal).Modify(.journal)
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/PartitionSample/sql/01_schema.sql",,0,1)
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/PartitionSample/sql/02_manage_partitions.sql",,0,1)
+;
 HALT
