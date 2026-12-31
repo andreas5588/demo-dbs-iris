@@ -16,7 +16,7 @@ The following namespaces are available:
 |---|---|---|
 | `AdventureworksDW_SAMPLE` | Data warehouse with fact and dimension tables | 28 tables and 2 views in schema `Adventureworks`, up to 776,286 rows per table |
 | `Aviation_SAMPLE` | Aviation events with aircraft and crew | `Aviation.Event`, `Aviation.Aircraft`, `Aviation.Crew`, about 1,200 to 1,400 rows each. The `Aviation_Cubes_*` tables belong to IRIS BI and are empty |
-| `DuckDB_SAMPLE` | Query CSV and Parquet files through DuckDB | A foreign server, no tables of its own |
+| `DuckDB_SAMPLE` | Query CSV and Parquet files through DuckDB | A foreign server and two foreign tables that read a CSV and a Parquet file |
 | `FEDERATION` | Combine tables of several namespaces in one statement | Foreign tables that point to the other namespaces |
 | `Person_SAMPLE` | Small general purpose data set | `Sample.Person`, `Sample.Employee`, `Sample.Company`, `Sample.Vendor`, 20 to 200 randomly generated rows each |
 | `DataType_SAMPLE` | Values that contradict the metadata | `SQLUser.Employee` (damaged) and `SQLUser.EmployeeOriginal`, 100 rows each |
