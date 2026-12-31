@@ -22,6 +22,7 @@ The following namespaces are available:
 | `DataType_SAMPLE` | Values that contradict the metadata | `SQLUser.Employee` (damaged) and `SQLUser.EmployeeOriginal`, 100 rows each |
 | `SCANNERDEMO` | Findings of the SQL Scanner in SQL Data Lens | 37 tables in schema `ScannerDemo`, up to 1,048,576 rows per table |
 | `SHOP_SAMPLE` | Compare a CSV price list with product tables in two namespaces | `Shop.Product` and a supplier price list as a CSV file |
+| `PARTITION_SAMPLE` | Table partitioning, one table per kind | 6 tables in schema `PartitionDemo`, 20,000 or 100,000 rows each |
 
 Namespace names are not case-sensitive when you connect.
 
