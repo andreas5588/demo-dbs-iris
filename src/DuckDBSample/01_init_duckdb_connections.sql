@@ -14,5 +14,12 @@ GO
 */
 USE DATABASE DUCKDB_SAMPLE
 GO
-CREATE FOREIGN SERVER ExtSrv.DuckDB FOREIGN DATA WRAPPER JDBC CONNECTION 'ConDuckDB'
+-- PUSHDOWN OFF is required: with any other pushdown type IRIS sends SELECT TOP n as "select TOP (?) ..." to DuckDB.
+-- DuckDB has no TOP clause and rejects it with: Parser Error: syntax error at or near "."
+CREATE FOREIGN SERVER ExtSrv.DuckDB FOREIGN DATA WRAPPER JDBC CONNECTION 'ConDuckDB' PUSHDOWN OFF
+GO
+-- airlines.dat has no header line, so the column names are set here
+CREATE FOREIGN TABLE DuckDB.Airlines SERVER ExtSrv.DuckDB QUERY 'SELECT * FROM read_csv(''/opt/demodbsiris/src/DuckDBSample/data/airlines.dat'', header=false, names=[''AirlineID'',''Name'',''Alias'',''IATA'',''ICAO'',''Callsign'',''Country'',''Active''])'
+GO
+CREATE FOREIGN TABLE DuckDB.YellowTripdata SERVER ExtSrv.DuckDB QUERY 'SELECT * FROM read_parquet(''/opt/demodbsiris/src/DuckDBSample/data/yellow_tripdata_2024-01.parquet'')'
 GO
