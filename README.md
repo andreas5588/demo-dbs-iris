@@ -12,6 +12,20 @@ The primary focus of this project is the SQL layer of InterSystems IRIS. While I
 
 The following namespaces are available:
 
+| Namespace | What it is for | Contents |
+|---|---|---|
+| `AdventureworksDW_SAMPLE` | Data warehouse with fact and dimension tables | 28 tables and 2 views in schema `Adventureworks`, up to 776,286 rows per table |
+| `Aviation_SAMPLE` | Aviation events with aircraft and crew | `Aviation.Event`, `Aviation.Aircraft`, `Aviation.Crew`, about 1,200 to 1,400 rows each. The `Aviation_Cubes_*` tables belong to IRIS BI and are empty |
+| `DuckDB_SAMPLE` | Query CSV and Parquet files through DuckDB | A foreign server and two foreign tables that read a CSV and a Parquet file |
+| `FEDERATION` | Combine tables of several namespaces in one statement | Foreign tables that point to the other namespaces |
+| `Person_SAMPLE` | Small general purpose data set | `Sample.Person`, `Sample.Employee`, `Sample.Company`, `Sample.Vendor`, 20 to 200 randomly generated rows each |
+| `DataType_SAMPLE` | Values that contradict the metadata | `SQLUser.Employee` (damaged) and `SQLUser.EmployeeOriginal`, 100 rows each |
+| `SCANNERDEMO` | Findings of the SQL Scanner in SQL Data Lens | 37 tables in schema `ScannerDemo`, up to 1,048,576 rows per table |
+| `SHOP_SAMPLE` | Compare a CSV price list with product tables in two namespaces | `Shop.Product` and a supplier price list as a CSV file |
+| `PARTITION_SAMPLE` | Table partitioning, one table per kind | 6 tables in schema `PartitionDemo`, 20,000 or 100,000 rows each |
+
+Namespace names are not case-sensitive when you connect.
+
 ### **AdventureworksDW_SAMPLE**: A data warehouse example from the MS AdventureWorks databases, suitable for BI and reporting scenarios. [Original repo: isc-adventureworks](https://github.com/bdeboe/isc-adventureworks/)
 ![AdventureworksDW_SAMPLE](/doc/tables_adventureworks_namespace_sqldatalens.png)
 The data (csv files) comes from the original MS repo [microsoft sql-server-samples](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works/data-warehouse-install-script)
@@ -60,12 +74,15 @@ GO
 ```
 [InterSystems doc: CREATE FOREIGN TABLE](https://docs.intersystems.com/irislatest/csp/docbook/DocBook.UI.Page.cls?KEY=RSQL_createforeigntable)
 
-At this time it is not possible to integrate tables from the Aviation Namespace. It just doesnt work. All three tables produce the same error.
+The table `Aviation.Event` is linked in the same way. This works with IRIS 2026.1 and 2026.3. Older versions rejected tables of the Aviation namespace with this error:
 
-```sql
-CREATE FOREIGN TABLE Aviation.Event SERVER LocalIRIS.Aviation_SAMPLE TABLE 'Aviation.Event'
+```
 Unexpected error occurred in generated CREATE FOREIGN TABLE code:ERROR #5002: ObjectScript error: <ILLEGAL VALUE>Decode+1^%SQL.FDW.XDBC.1
 ```
+
+Two sample queries show how to combine the tables: [federation_sample.sql](src/Federation/federation_sample.sql) (`UNION ALL` over two namespaces) and [federation_sample_2.sql](src/Federation/federation_sample_2.sql) (`JOIN` over two namespaces).
+
+> **Note**: The connections log in as `_SYSTEM` with the default password. If you change that password, the foreign tables fail with SQLCODE -270 until you update the connections `ConLocal_*` as well.
 
 ### **Person_SAMPLE**: A sample database with information about individuals and their attributes, ideal for generic database testing. [Original repo: Samples-Data](https://github.com/intersystems/Samples-Data)
 ![Person_SAMPLE](/doc/tables_person_namespace_sqldatalens.png)
@@ -95,7 +112,7 @@ Structure of the Test Database
 - **AGE (`INTEGER`)**:  
   In the row with `PK = 120`, a non-integer-compatible value was stored.
 
-- **SSN (`VARCHAR(5) NOT NULL`)**:  
+- **SSN (`VARCHAR(50) NOT NULL`)**:  
   In the row with `PK = 199`, the value was set to `NULL`, violating the `NOT NULL` constraint.
 
 ![DATATYPE_SAMPLE](/doc/DATATYPE_SAMPLE.png)
@@ -108,7 +125,7 @@ This namespace is built wrong on purpose. Each `T_*` table shows one problem, su
 - [01_schema.sql](src/ScannerSample/sql/01_schema.sql) creates and fills the tables. All rows are generated, up to about one million in one table.
 - [02_state.sql](src/ScannerSample/sql/02_state.sql) gathers statistics and then makes some of them wrong.
 - [03_workload.sql](src/ScannerSample/sql/03_workload.sql) runs a few statements, so that the scanner finds query plans.
-- [expected-findings.json](src/ScannerSample/expected-findings.json) lists every finding the scanner has to report. SQL Data Lens tests against this file, so change the tables and the file together.
+- [expected-findings.json](src/ScannerSample/expected-findings.json) lists every finding the scanner has to report. SQL Data Lens tests against this file, so change the tables and the file together. The file was written for IRIS 2026.1, other versions can lead to other findings.
 
 To try it, connect to the namespace `SCANNERDEMO` and start the SQL Scanner with the profile Deep.
 
@@ -157,61 +174,140 @@ This repository was created to provide developers and database enthusiasts with 
 - Installed [Docker](https://www.docker.com/).
 - Basic knowledge of Docker and InterSystems IRIS.
 
-## Installation and Usage (use the image directly from https://hub.docker.com/)
+## Installation and Usage
 
-### 1. pull and run
+There are three ways to start the database. They differ in the ports on your machine:
+
+| | Superserver (JDBC, ODBC, .NET) | Management Portal |
+|---|---|---|
+| Option 1 and 2, `docker run` | 1972 | 52773 |
+| Option 3, `docker compose` | 1973 | 52774 |
+
+All commands bind the ports to `127.0.0.1`, because the database uses a well-known default password. Check first that the ports are free on your machine.
+
+### Option 1: Use the image from Docker Hub
 
 ```shell
 docker pull andreasschneiderixdbde/demo-dbs-iris:latest
+docker run -d -p 127.0.0.1:1972:1972 -p 127.0.0.1:52773:52773 --name demo-dbs-iris andreasschneiderixdbde/demo-dbs-iris:latest
 ```
 
-## Installation and Usage (build and run from github)
+If the container stops right away, see [Community License expired](#community-license-expired).
 
-### 1. Clone the Repository
+### Option 2: Build the image yourself
 
 ```shell
 git clone https://github.com/andreas5588/demo-dbs-iris.git
 cd demo-dbs-iris
-```
-
-### 2. Build the Docker Image
-
-Run the following command to build the Docker image:
-
-```shell
 docker build -t andreasschneiderixdbde/demo-dbs-iris . --progress=plain
+docker run -d -p 127.0.0.1:1972:1972 -p 127.0.0.1:52773:52773 --name demo-dbs-iris andreasschneiderixdbde/demo-dbs-iris
 ```
 
-IRIS Community Edition contains a license with an end date. If the container stops right after the start and `docker logs` shows `Community License expired`, build with a current IRIS image:
+The build loads all demo data into the image. The finished image takes up about 6 GB.
+
+### Option 3: Docker Compose
 
 ```shell
-docker build --pull --build-arg IMAGE=intersystems/iris-community:latest-cd -t andreasschneiderixdbde/demo-dbs-iris . --progress=plain
+git clone https://github.com/andreas5588/demo-dbs-iris.git
+cd demo-dbs-iris
+docker compose up -d --build
 ```
 
-### 3. Start the Container
+Compose also mounts the repository into the container at `/opt/demodbsiris`. Changed scripts and data files are visible there without a new build, but they are only executed during the build. On Linux, see [the container cannot write to the mounted folder](#docker-compose-the-container-restarts-again-and-again).
 
-Start the Docker container with the following command:
+### Connect
+
+| | Value |
+|---|---|
+| JDBC URL | `jdbc:IRIS://localhost:1972/AdventureworksDW_SAMPLE` |
+| Management Portal | `http://localhost:52773/csp/sys/UtilHome.csp` |
+| Username | `_SYSTEM` |
+| Password | `SYS` |
+
+Replace the namespace at the end of the JDBC URL to open another sample. With Docker Compose, use the ports 1973 and 52774.
+
+> **Note**: These are the public default credentials of IRIS. Do not make the ports reachable from other machines without changing the password.
+
+A SQL shell inside the container needs no login:
 
 ```shell
-docker run -d -p 1972:1972 -p 52773:52773 --name demo-dbs-iris-container andreasschneiderixdbde/demo-dbs-iris
+docker exec -it demo-dbs-iris iris sql IRIS -U Person_SAMPLE
 ```
-By default the Container ports are mapped to the same local ports. Please check the availability of the ports on your maschine first.
-* The container is now running, and the InterSystems IRIS Management Portal is available at `http://localhost:52773/csp/sys/UtilHome.csp`.
-* Connect via JDBC with this URL: jdbc:IRIS://localhost:1972/AdventureworksDW_SAMPLE
 
+### Stop, start and reset
 
 ```shell
-docker stop demo-dbs-iris-container
+docker stop demo-dbs-iris    # stop, changes are kept
+docker start demo-dbs-iris   # start again
+docker rm -f demo-dbs-iris   # delete the container with all changes
 ```
 
-### 4. Log in to the IRIS Management Console
+After `docker rm`, a new `docker run` starts with the original demo data. With Docker Compose, `docker compose down` followed by `docker compose up -d` does the same.
 
-Use the following default credentials to log in:
+## How the Image is Built
 
-- **Username:** `_SYSTEM`
-- **Password:** `SYS`
+The [dockerfile](dockerfile) copies `src` and `lib` into the image, starts IRIS and runs [iris_initialisation.script](iris_initialisation.script). This script creates the namespaces and fills them one after the other.
 
-> **Note**: Change the default credentials to ensure security.
+| Path | Contents |
+|---|---|
+| `src/sql` | Creates the databases, the foreign servers and the foreign tables |
+| `src/SQLTools.Utils.cls` | `RunDDL` runs a SQL file statement by statement |
+| `src/<Name>Sample` | Classes, scripts and data of one sample |
+| `src/Federation` | Sample queries for the namespace `FEDERATION` |
+| `lib` | JDBC drivers |
+| `doc` | Images for this page |
+
+### Add your own sample
+
+1. Add `CREATE DATABASE <name>` to [01_create_db.sql](src/sql/01_create_db.sql).
+2. Create a folder below `src` with your SQL file. Start it with `USE DATABASE <name>`.
+3. Call `RunDDL` for this file in `iris_initialisation.script`, before `HALT`.
+
+`RunDDL` expects this format:
+
+- Every statement ends with `GO` on a line of its own, also the last one.
+- Lines that start with `--` are skipped.
+- A block comment starts with `/*` and ends with `*/`, each on a line of its own.
+
+### Check the build
+
+A failed statement does not stop the build. Search the output for `FAILED` and `leftover statement`:
+
+```shell
+docker build -t andreasschneiderixdbde/demo-dbs-iris . --no-cache --progress=plain > build.log 2>&1
+grep -nE "FAILED|leftover statement" build.log
+```
+
+`LOAD DATA` reports success even if it rejects rows. The rejected rows are listed in the namespace that was loaded:
+
+```sql
+SELECT resultId, inputRecordCount, errorCount, statement FROM %SQL_Diag.Result WHERE errorCount > 0
+```
+
+## Known Limitations
+
+- **Person_SAMPLE**: The data is generated at random during the build. Every build has different names and values.
+
+## Troubleshooting
+
+### Community License expired
+
+The license of the IRIS Community Edition is part of the image and expires. The container then stops right after the start, and the build fails in the same way. `docker logs demo-dbs-iris` shows:
+
+```
+Community License expired.
+Error: Invalid Community Edition license, may have exceeded core limit.
+```
+
+Build the image with a newer version of IRIS. The available versions are listed on [Docker Hub](https://hub.docker.com/r/intersystems/iris-community/tags):
+
+```shell
+docker build --build-arg IMAGE=docker.io/intersystems/iris-community:2026.3 -t andreasschneiderixdbde/demo-dbs-iris .
+```
+
+### Docker Compose: the container restarts again and again
+
+If `docker compose logs` shows `Unable to find/open file iris-main.log in current directory /opt/demodbsiris`, the user in the container (uid 51773) cannot write to the mounted repository. This happens on Linux. Either use option 2, or remove the `volumes` entry from [docker-compose.yml](docker-compose.yml). The image already contains all files.
 
 ## Additional Information
 
@@ -224,4 +320,6 @@ We welcome contributions to this project! Please submit pull requests or report 
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License with the Commons Clause](LICENSE). You may use, change and share it free of charge, also inside a company. You may not sell it, or offer a paid product or service whose value comes substantially from it.
+
+The sample data, some classes and the JDBC drivers come from other projects and keep their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
