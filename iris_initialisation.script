@@ -100,6 +100,10 @@ DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/02_sta
 ZN "USER"
 DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ScannerSample/sql/03_workload.sql",,0,1)
 ;
+; a web shop whose product table has to be compared with a price list and with AdventureworksDW_SAMPLE
+ZN "USER"
+DO ##class(SQLTools.Utils).RunDDL("/opt/demodbsiris/src/ShopSample/sql/01_schema.sql",,0,1)
+;
 ; table partitioning
 ; moving a partition to another database needs "journal freeze on error"
 ZN "%SYS"

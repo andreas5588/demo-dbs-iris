@@ -103,6 +103,12 @@ This namespace is built wrong on purpose. Each `T_*` table shows one problem, su
 
 To try it, connect to the namespace `SCANNERDEMO` and start the SQL Scanner with the profile Deep.
 
+### **SHOP_SAMPLE**: A web shop to compare and to copy into
+
+One table, `Shop.Product` with 46 articles, and a supplier price list as a CSV file, [PriceList.csv](src/ShopSample/data/PriceList.csv) with 50 articles. The article numbers match `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`. Ten articles differ on purpose: new ones, missing ones, new prices and wrong prices.
+
+Typical tasks to try with it: compare a CSV file with tables in two namespaces, or copy a table from one namespace into another. [src/ShopSample/README.md](src/ShopSample/README.md) lists what a comparison has to find.
+
 ### **PARTITION_SAMPLE**: Table partitioning, one table per kind
 
 All tables hold the same kind of generated sales rows from 2023 to 2025. The two large ones have 100,000 rows, the others 20,000. Together the databases take about 35 MB.
@@ -165,6 +171,12 @@ Run the following command to build the Docker image:
 
 ```shell
 docker build -t andreasschneiderixdbde/demo-dbs-iris . --progress=plain
+```
+
+IRIS Community Edition contains a license with an end date. If the container stops right after the start and `docker logs` shows `Community License expired`, build with a current IRIS image:
+
+```shell
+docker build --pull --build-arg IMAGE=intersystems/iris-community:latest-cd -t andreasschneiderixdbde/demo-dbs-iris . --progress=plain
 ```
 
 ### 3. Start the Container
