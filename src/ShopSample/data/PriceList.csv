@@ -1,10 +1,113 @@
 ArticleNo,Description,ListPrice
+BB-7421,LL Bottom Bracket,53.99
+BB-8107,ML Bottom Bracket,101.24
+BB-9108,HL Bottom Bracket,121.49
+BC-M005,Mountain Bottle Cage,9.99
+BC-R205,Road Bottle Cage,8.99
+BK-M18B-40,"Mountain-500 Black, 40",539.99
+BK-M18B-42,"Mountain-500 Black, 42",539.99
+BK-M18B-44,"Mountain-500 Black, 44",539.99
+BK-M18B-48,"Mountain-500 Black, 48",539.99
+BK-M18B-52,"Mountain-500 Black, 52",539.99
+BK-M18S-40,"Mountain-500 Silver, 40",564.99
+BK-M18S-42,"Mountain-500 Silver, 42",564.99
+BK-M18S-44,"Mountain-500 Silver, 44",564.99
+BK-M18S-48,"Mountain-500 Silver, 48",564.99
+BK-M18S-52,"Mountain-500 Silver, 52",564.99
+BK-M38S-38,"Mountain-400-W Silver, 38",769.49
+BK-M38S-40,"Mountain-400-W Silver, 40",769.49
+BK-M38S-42,"Mountain-400-W Silver, 42",769.49
+BK-M38S-46,"Mountain-400-W Silver, 46",769.49
+BK-M68B-38,"Mountain-200 Black, 38",2294.99
+BK-M68B-42,"Mountain-200 Black, 42",2294.99
+BK-M68B-46,"Mountain-200 Black, 46",2294.99
+BK-M68S-38,"Mountain-200 Silver, 38",2319.99
+BK-M68S-42,"Mountain-200 Silver, 42",2319.99
+BK-M68S-46,"Mountain-200 Silver, 46",2319.99
+BK-R19B-44,"Road-750 Black, 44",539.99
+BK-R19B-48,"Road-750 Black, 48",539.99
+BK-R19B-52,"Road-750 Black, 52",539.99
+BK-R19B-58,"Road-750 Black, 58",539.99
+BK-R64Y-38,"Road-550-W Yellow, 38",1120.49
+BK-R64Y-40,"Road-550-W Yellow, 40",1120.49
+BK-R64Y-42,"Road-550-W Yellow, 42",1120.49
+BK-R64Y-44,"Road-550-W Yellow, 44",1120.49
+BK-R64Y-48,"Road-550-W Yellow, 48",1120.49
+BK-R79Y-40,"Road-350-W Yellow, 40",1700.99
+BK-R79Y-42,"Road-350-W Yellow, 42",1700.99
+BK-R79Y-44,"Road-350-W Yellow, 44",1700.99
+BK-R79Y-48,"Road-350-W Yellow, 48",1700.99
+BK-R89B-44,"Road-250 Black, 44",2443.35
+BK-R89B-48,"Road-250 Black, 48",2443.35
+BK-R89B-52,"Road-250 Black, 52",2443.35
+BK-R89B-58,"Road-250 Black, 58",2443.35
+BK-R89R-58,"Road-250 Red, 58",2443.35
+BK-T18U-44,"Touring-3000 Blue, 44",742.35
+BK-T18U-50,"Touring-3000 Blue, 50",742.35
+BK-T18U-54,"Touring-3000 Blue, 54",742.35
+BK-T18U-58,"Touring-3000 Blue, 58",742.35
+BK-T18U-62,"Touring-3000 Blue, 62",742.35
+BK-T18Y-44,"Touring-3000 Yellow, 44",742.35
+BK-T18Y-50,"Touring-3000 Yellow, 50",742.35
+BK-T18Y-54,"Touring-3000 Yellow, 54",742.35
+BK-T18Y-58,"Touring-3000 Yellow, 58",742.35
+BK-T18Y-62,"Touring-3000 Yellow, 62",742.35
+BK-T44U-46,"Touring-2000 Blue, 46",1214.85
+BK-T44U-50,"Touring-2000 Blue, 50",1214.85
+BK-T44U-54,"Touring-2000 Blue, 54",1214.85
+BK-T44U-60,"Touring-2000 Blue, 60",1214.85
+BK-T79U-46,"Touring-1000 Blue, 46",2384.07
+BK-T79U-50,"Touring-1000 Blue, 50",2384.07
+BK-T79U-54,"Touring-1000 Blue, 54",2384.07
+BK-T79U-60,"Touring-1000 Blue, 60",2384.07
+BK-T79Y-46,"Touring-1000 Yellow, 46",2384.07
+BK-T79Y-50,"Touring-1000 Yellow, 50",2384.07
+BK-T79Y-54,"Touring-1000 Yellow, 54",2384.07
+BK-T79Y-60,"Touring-1000 Yellow, 60",2384.07
+CA-1098,AWC Logo Cap,8.99
+CH-0234,Chain,20.24
+CL-9009,Bike Wash - Dissolver,7.95
+CS-4759,LL Crankset,175.49
+CS-6583,ML Crankset,256.49
+CS-9183,HL Crankset,404.99
+FB-9873,Front Brakes,106.50
+FD-2342,Front Derailleur,91.49
+FE-6654,Fender Set - Mountain,21.98
+FR-M21B-40,"LL Mountain Frame - Black, 40",249.79
+FR-M21B-42,"LL Mountain Frame - Black, 42",249.79
+FR-M21B-44,"LL Mountain Frame - Black, 44",249.79
+FR-M21B-48,"LL Mountain Frame - Black, 48",249.79
+FR-M21B-52,"LL Mountain Frame - Black, 52",249.79
+FR-M21S-40,"LL Mountain Frame - Silver, 40",264.05
+FR-M21S-42,"LL Mountain Frame - Silver, 42",264.05
+FR-M21S-44,"LL Mountain Frame - Silver, 44",264.05
+FR-M21S-48,"LL Mountain Frame - Silver, 48",264.05
+FR-M21S-52,"LL Mountain Frame - Silver, 52",264.05
+FR-M63S-38,"ML Mountain Frame-W - Silver, 38",364.09
+FR-M63S-40,"ML Mountain Frame-W - Silver, 40",364.09
+FR-M63S-42,"ML Mountain Frame-W - Silver, 42",364.09
+FR-M63S-46,"ML Mountain Frame-W - Silver, 46",364.09
+FR-M94B-38,"HL Mountain Frame - Black, 38",1349.60
+FR-M94B-42,"HL Mountain Frame - Black, 42",1349.60
+FR-M94B-46,"HL Mountain Frame - Black, 46",1349.60
+FR-M94S-38,"HL Mountain Frame - Silver, 38",1364.50
+FR-M94S-42,"HL Mountain Frame - Silver, 42",1364.50
+FR-M94S-46,"HL Mountain Frame - Silver, 46",1364.50
 FR-R38B-44,"LL Road Frame - Black, 44",337.22
 FR-R38B-48,"LL Road Frame - Black, 48",337.22
 FR-R38B-52,"LL Road Frame - Black, 52",337.22
 FR-R38B-58,"LL Road Frame - Black, 58",337.22
 FR-R38B-60,"LL Road Frame - Black, 60",337.22
 FR-R38B-62,"LL Road Frame - Black, 62",337.22
+FR-R72Y-38,"ML Road Frame-W - Yellow, 38",594.83
+FR-R72Y-40,"ML Road Frame-W - Yellow, 40",594.83
+FR-R72Y-42,"ML Road Frame-W - Yellow, 42",594.83
+FR-R72Y-44,"ML Road Frame-W - Yellow, 44",594.83
+FR-R72Y-48,"ML Road Frame-W - Yellow, 48",594.83
+FR-R92B-44,"HL Road Frame - Black, 44",1431.50
+FR-R92B-48,"HL Road Frame - Black, 48",1431.50
+FR-R92B-52,"HL Road Frame - Black, 52",1431.50
+FR-R92B-62,"HL Road Frame - Black, 62",1431.50
 FR-R92R-44,"HL Road Frame - Red, 44",1431.50
 FR-R92R-48,"HL Road Frame - Red, 48",1431.50
 FR-R92R-52,"HL Road Frame - Red, 52",1431.50
@@ -19,6 +122,30 @@ FR-T67Y-44,"LL Touring Frame - Yellow, 44",333.42
 FR-T67Y-50,"LL Touring Frame - Yellow, 50",333.42
 FR-T67Y-54,"LL Touring Frame - Yellow, 54",333.42
 FR-T67Y-58,"LL Touring Frame - Yellow, 58",333.42
+FR-T67Y-62,"LL Touring Frame - Yellow, 62",333.42
+FR-T98U-46,"HL Touring Frame - Blue, 46",1003.91
+FR-T98U-50,"HL Touring Frame - Blue, 50",1003.91
+FR-T98U-54,"HL Touring Frame - Blue, 54",1003.91
+FR-T98U-60,"HL Touring Frame - Blue, 60",1003.91
+FR-T98Y-46,"HL Touring Frame - Yellow, 46",1003.91
+FR-T98Y-50,"HL Touring Frame - Yellow, 50",1003.91
+FR-T98Y-54,"HL Touring Frame - Yellow, 54",1003.91
+FR-T98Y-60,"HL Touring Frame - Yellow, 60",1003.91
+GL-H102-L,"Half-Finger Gloves, L",24.49
+GL-H102-M,"Half-Finger Gloves, M",24.49
+GL-H102-S,"Half-Finger Gloves, S",24.49
+HB-M243,LL Mountain Handlebars,44.54
+HB-M763,ML Mountain Handlebars,61.92
+HB-M918,HL Mountain Handlebars,120.27
+HB-R504,LL Road Handlebars,44.54
+HB-R720,ML Road Handlebars,61.92
+HB-R956,HL Road Handlebars,120.27
+HB-T721,LL Touring Handlebars,46.09
+HB-T928,HL Touring Handlebars,91.57
+HL-U509,"Sport-100 Helmet, Black",34.99
+HL-U509-B,"Sport-100 Helmet, Blue",34.99
+HL-U509-R,"Sport-100 Helmet, Red",34.99
+HY-1023-70,Hydration Pack - 70 oz.,54.99
 LJ-0192-L,"Long-Sleeve Logo Jersey, L",49.99
 LJ-0192-M,"Long-Sleeve Logo Jersey, M",49.99
 LJ-0192-S,"Long-Sleeve Logo Jersey, S",49.99
@@ -31,13 +158,29 @@ PD-R347,LL Road Pedal,40.49
 PD-R563,ML Road Pedal,62.09
 PD-R853,HL Road Pedal,80.99
 PD-T852,Touring Pedal,80.99
+PK-7098,Patch Kit/8 Patches,2.29
+RA-H123,Hitch Rack - 4-Bike,120.00
+RB-9231,Rear Brakes,106.50
 RD-2308,Rear Derailleur,121.46
+SE-M236,LL Mountain Seat/Saddle,27.12
+SE-M798,ML Mountain Seat/Saddle,39.14
+SE-M940,HL Mountain Seat/Saddle,52.64
 SE-R581,LL Road Seat/Saddle,27.12
 SE-R908,ML Road Seat/Saddle,39.14
 SE-R995,HL Road Seat/Saddle,52.64
 SE-T312,LL Touring Seat/Saddle,27.12
 SE-T762,ML Touring Seat/Saddle,39.14
 SE-T924,HL Touring Seat/Saddle,52.64
+SH-W890-L,"Women's Mountain Shorts, L",69.99
+SH-W890-M,"Women's Mountain Shorts, M",69.99
+SH-W890-S,"Women's Mountain Shorts, S",69.99
+SJ-0194-L,"Short-Sleeve Classic Jersey, L",53.99
+SJ-0194-M,"Short-Sleeve Classic Jersey, M",53.99
+SJ-0194-S,"Short-Sleeve Classic Jersey, S",53.99
+SJ-0194-X,"Short-Sleeve Classic Jersey, XL",53.99
+SO-R809-L,"Racing Socks, L",8.99
+SO-R809-M,"Racing Socks, M",8.99
+ST-1401,All-Purpose Bike Stand,159.00
 TI-G700,Gravel Tire,37.80
 TI-M267,LL Mountain Tire,26.49
 TI-M602,ML Mountain Tire,31.99
@@ -49,3 +192,7 @@ TI-T723,Touring Tire,28.99
 TT-M928,Mountain Tire Tube,4.99
 TT-R982,Road Tire Tube,3.99
 TT-T092,Touring Tire Tube,4.99
+VE-C304-L,"Classic Vest, L",63.50
+VE-C304-M,"Classic Vest, M",63.50
+VE-C304-S,"Classic Vest, S",63.50
+WB-H098,Water Bottle - 30 oz.,4.99

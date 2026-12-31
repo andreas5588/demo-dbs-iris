@@ -105,7 +105,7 @@ To try it, connect to the namespace `SCANNERDEMO` and start the SQL Scanner with
 
 ### **SHOP_SAMPLE**: A web shop to compare and to copy into
 
-One table, `Shop.Product` with 46 articles, and a supplier price list as a CSV file, [PriceList.csv](src/ShopSample/data/PriceList.csv) with 50 articles. The article numbers match `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`. Ten articles differ on purpose: new ones, missing ones, new prices and wrong prices.
+One table, `Shop.Product` with 193 articles, and a supplier price list as a CSV file, [PriceList.csv](src/ShopSample/data/PriceList.csv) with 197 articles. The article numbers match `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`. Ten articles differ on purpose: new ones, missing ones, new prices and wrong prices.
 
 Typical tasks to try with it: compare a CSV file with tables in two namespaces, or copy a table from one namespace into another. [src/ShopSample/README.md](src/ShopSample/README.md) lists what a comparison has to find.
 
