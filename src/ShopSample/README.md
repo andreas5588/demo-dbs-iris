@@ -4,11 +4,13 @@ One supplier price list and two product tables that should agree with it, but do
 
 | Source | Where |
 |---|---|
-| Price list of the supplier, 50 articles | [data/PriceList.csv](data/PriceList.csv) |
-| Products in the ERP system, 48 current articles | `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`, `Status = 'Current'` |
-| Products in the web shop, 46 articles | `Shop.Product` in `SHOP_SAMPLE` |
+| Price list of the supplier, 197 articles | [data/PriceList.csv](data/PriceList.csv) |
+| Products in the ERP system, 195 current articles with a price | `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`, `Status = 'Current' AND ListPrice IS NOT NULL` |
+| Products in the web shop, 193 articles | `Shop.Product` in `SHOP_SAMPLE` |
 
 The key is the article number: `ArticleNo` in the price list and in the shop, `ProductAlternateKey` in the ERP system.
+
+The filter on `ListPrice` matters: `DimProduct` has 406 current rows, but 211 of them have no price. Most of those are parts that are not sold.
 
 A comparison has to find these ten articles:
 
