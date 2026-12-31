@@ -21,6 +21,7 @@ The following namespaces are available:
 | `Person_SAMPLE` | Small general purpose data set | `Sample.Person`, `Sample.Employee`, `Sample.Company`, `Sample.Vendor`, 20 to 200 randomly generated rows each |
 | `DataType_SAMPLE` | Values that contradict the metadata | `SQLUser.Employee` (damaged) and `SQLUser.EmployeeOriginal`, 100 rows each |
 | `SCANNERDEMO` | Findings of the SQL Scanner in SQL Data Lens | 37 tables in schema `ScannerDemo`, up to 1,048,576 rows per table |
+| `SHOP_SAMPLE` | Compare a CSV price list with product tables in two namespaces | `Shop.Product` and a supplier price list as a CSV file |
 
 Namespace names are not case-sensitive when you connect.
 
@@ -117,6 +118,12 @@ This namespace is built wrong on purpose. Each `T_*` table shows one problem, su
 - [expected-findings.json](src/ScannerSample/expected-findings.json) lists every finding the scanner has to report. SQL Data Lens tests against this file, so change the tables and the file together. The file was written for IRIS 2026.1, other versions can lead to other findings.
 
 To try it, connect to the namespace `SCANNERDEMO` and start the SQL Scanner with the profile Deep.
+
+### **SHOP_SAMPLE**: A web shop to compare and to copy into
+
+One table, `Shop.Product` with 46 articles, and a supplier price list as a CSV file, [PriceList.csv](src/ShopSample/data/PriceList.csv) with 50 articles. The article numbers match `Adventureworks.DimProduct` in `ADVENTUREWORKSDW_SAMPLE`. Ten articles differ on purpose: new ones, missing ones, new prices and wrong prices.
+
+Typical tasks to try with it: compare a CSV file with tables in two namespaces, or copy a table from one namespace into another. [src/ShopSample/README.md](src/ShopSample/README.md) lists what a comparison has to find.
 
 ## Purpose of this Repository
 
